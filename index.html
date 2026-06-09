@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Calendario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calendar-panel">
+      <header class="calendar-header">
+        <button id="prevMonth" class="nav-button" aria-label="Mes anterior">&#10094;</button>
+        <div>
+          <p class="small-label">Calendario</p>
+          <h1 id="monthYear"></h1>
+        </div>
+        <button id="nextMonth" class="nav-button" aria-label="Mes siguiente">&#10095;</button>
+      </header>
+
+      <div class="weekdays">
+        <div>Lun</div>
+        <div>Mar</div>
+        <div>Mié</div>
+        <div>Jue</div>
+        <div>Vie</div>
+        <div>Sáb</div>
+        <div>Dom</div>
+      </div>
+
+      <div id="daysGrid" class="days-grid"></div>
+    </section>
+
+    <aside class="notes-panel">
+      <div class="notes-header">
+        <div>
+          <p class="small-label">Notas del día</p>
+          <h2 id="selectedDateTitle">Selecciona un día</h2>
+        </div>
+      </div>
+
+      <div class="notes-body">
+        <div class="note-input-group">
+          <textarea id="noteInput" placeholder="Escribe tu tarea, recordatorio o idea aquí..."></textarea>
+          <button id="saveNoteButton" class="button-primary">Guardar nota</button>
+        </div>
+
+        <div class="saved-notes">
+          <p class="empty-state" id="emptyState">No hay notas guardadas para este día.</p>
+          <ul id="noteList"></ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

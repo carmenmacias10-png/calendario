@@ -1,0 +1,257 @@
+:root {
+  --bg: #f4ecff;
+  --card: rgba(95, 60, 170, 0.12);
+  --text: #2f1a5b;
+  --muted: #7b629f;
+  --accent: #b38bff;
+  --accent-soft: rgba(179, 139, 255, 0.22);
+  --accent-2: #c4a8ff;
+  --accent-3: #d9b6ff;
+  --shadow: 0 28px 60px rgba(108, 64, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, rgba(179, 139, 255, 0.35) 0%, transparent 25%),
+              radial-gradient(circle at bottom right, rgba(215, 182, 255, 0.28) 0%, transparent 28%),
+              linear-gradient(180deg, #f9f2ff 0%, #eadcff 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.2fr) minmax(320px, 0.9fr);
+  gap: 28px;
+  max-width: 1180px;
+  margin: 40px auto;
+  padding: 0 24px 40px;
+}
+
+.calendar-panel,
+.notes-panel {
+  background: var(--card);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.calendar-header,
+.notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+}
+
+.calendar-header h1,
+.notes-header h2 {
+  margin: 6px 0 0;
+  font-size: clamp(2rem, 2.4vw, 2.6rem);
+}
+
+.small-label {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav-button {
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-button:hover {
+  transform: translateY(-1px);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.weekdays,
+.days-grid {
+  display: grid;
+}
+
+.weekdays {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 0 24px 12px;
+  gap: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.days-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 24px 24px;
+}
+
+.day-cell,
+button.day-cell {
+  min-height: 96px;
+  border-radius: 22px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border 0.2s ease;
+}
+
+button.day-cell {
+  border: none;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  font: inherit;
+}
+
+.day-cell:hover {
+  transform: translateY(-2px);
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.day-number {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.day-name {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.day-cell.inactive {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.day-cell.active {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.12));
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.day-cell.selected {
+  border: 2px solid #fb7185;
+  box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.12);
+}
+
+.note-input-group {
+  display: grid;
+  gap: 14px;
+}
+
+#noteInput {
+  width: 100%;
+  min-height: 140px;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 16px;
+  font-size: 1rem;
+  background: rgba(15, 23, 42, 0.88);
+  color: var(--text);
+  resize: vertical;
+}
+
+#noteInput::placeholder {
+  color: rgba(226, 232, 240, 0.55);
+}
+
+.button-primary {
+  width: fit-content;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.button-primary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.saved-notes {
+  margin-top: 24px;
+}
+
+.empty-state {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+#noteList {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.note-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.note-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.note-card p {
+  margin: 0;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.delete-note {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.delete-note:hover {
+  background: rgba(251, 113, 133, 0.18);
+  transform: translateY(-1px);
+}
+
+.note-card .timestamp {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+}
